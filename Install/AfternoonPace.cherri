@@ -1,0 +1,17 @@
+#include 'actions/web'
+#include 'actions/text'
+#include 'actions/documents'
+#define glyph pineTree
+#define color green
+
+/* Shows a random message and opens a random Short from Daily Practice/afternoon.txt in the Shortcuts iCloud folder.
+   Messages and Shorts are separate lines, so they are picked independently. */
+@file = getFile("Daily Practice/afternoon.txt")
+@raw = getText(@file)
+@links = matchText('https://youtube\.com/shorts/[A-Za-z0-9_-]{11}', @raw)
+// Any non-blank line that isn't a link is a message
+@messages = matchText('(?m)^(?!https?://)\S.*$', @raw)
+@message = getRandomItem(@messages)
+@link = getRandomItem(@links)
+confirm("{message}", "Midday")
+openURL("{link}")
