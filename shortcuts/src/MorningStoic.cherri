@@ -1,12 +1,11 @@
 #include 'actions/web'
 #include 'actions/text'
-#include 'actions/documents'
 #define glyph sun
 #define color yellow
 
-/* Shows a random message and opens a random Short from Daily Practice/morning.txt in the Shortcuts iCloud folder.
+/* Shows a random message and opens a random Short from shortcuts/morning.txt in the daily-practice GitHub repo.
    Messages and Shorts are separate lines, so they are picked independently. */
-@file = getFile("Daily Practice/morning.txt")
+@file = downloadURL("https://raw.githubusercontent.com/robert-s-hogan/daily-practice/master/shortcuts/morning.txt")
 @raw = getText(@file)
 @links = matchText('https://youtube\.com/shorts/[A-Za-z0-9_-]{11}', @raw)
 // Any non-blank line that isn't a link is a message
